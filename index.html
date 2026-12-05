@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="noite">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23060912%22/%3E%3Cpath d=%22M32 9 55 32 32 55 9 32Z%22 fill=%22none%22 stroke=%22%2368e8f4%22 stroke-width=%225%22/%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Conheça o Chat Overdrive Bridge e experimente uma demonstração local."
+    />
+    <title>Chat Overdrive Bridge — seus chats, uma ponte local</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #060912;
+        --panel: #101725;
+        --ink: #f4f7ff;
+        --muted: #a6b4c8;
+        --line: #28374b;
+        --cyan: #68e8f4;
+        --purple: #a78bfa;
+        --nav: rgba(6, 9, 18, 0.78);
+      }
+      [data-theme="aurora"] {
+        --bg: #101125;
+        --panel: #1b1b37;
+        --line: #39345c;
+        --cyan: #85e8ff;
+        --purple: #c3a6ff;
+        --nav: rgba(16, 17, 37, 0.8);
+      }
+      [data-theme="claro"] {
+        color-scheme: light;
+        --bg: #f4f7fb;
+        --panel: #fff;
+        --ink: #111a2e;
+        --muted: #536278;
+        --line: #d8e0ea;
+        --cyan: #006b7c;
+        --purple: #6742c1;
+        --nav: rgba(244, 247, 251, 0.86);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button,
+      a,
+      select,
+      input,
+      textarea {
+        outline-offset: 4px;
+      }
+      button {
+        cursor: pointer;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .wrap {
+        width: min(1180px, calc(100% - 44px));
+        margin: auto;
+      }
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--nav);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav .wrap {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .logo {
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        font-size: 19px;
+        margin-right: auto;
+      }
+      .logo b {
+        color: var(--cyan);
+      }
+      .navlinks {
+        display: flex;
+        gap: 25px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .theme {
+        background: var(--panel);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        padding: 8px;
+        border-radius: 10px;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 100px 0 95px;
+      }
+      .hero:before {
+        content: "";
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        right: -100px;
+        top: -160px;
+        background: radial-gradient(
+          circle,
+          rgba(91, 67, 185, 0.18),
+          transparent 65%
+        );
+        pointer-events: none;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.03fr;
+        align-items: center;
+        gap: 55px;
+      }
+      .eyebrow {
+        color: var(--cyan);
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 800;
+      }
+      .hero h1 {
+        font-size: clamp(45px, 5.5vw, 76px);
+        letter-spacing: -0.065em;
+        line-height: 1.03;
+        margin: 20px 0 24px;
+      }
+      .hero h1 span {
+        color: var(--cyan);
+      }
+      .lead {
+        color: var(--muted);
+        font-size: 18px;
+        max-width: 560px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 32px 0;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 13px 19px;
+        font-weight: 750;
+        background: var(--panel);
+        color: var(--ink);
+      }
+      .btn.primary {
+        background: var(--cyan);
+        border-color: var(--cyan);
+        color: #061118;
+      }
+      .btn:hover {
+        filter: brightness(1.12);
+      }
+      .note {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .image-button {
+        display: block;
+        width: 100%;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        cursor: zoom-in;
+      }
+      .art {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 25px 80px #0005;
+      }
+      .art img {
+        width: 100%;
+        aspect-ratio: 1.15;
+        object-fit: cover;
+      }
+      .strip {
+        border-block: 1px solid var(--line);
+        padding: 20px 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .strip .wrap {
+        display: flex;
+        gap: 28px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .strip strong {
+        color: var(--ink);
+      }
+      section {
+        padding: 95px 0;
+      }
+      .section-head {
+        max-width: 720px;
+        margin-bottom: 38px;
+      }
+      .section-head h2 {
+        font-size: clamp(32px, 4vw, 48px);
+        line-height: 1.1;
+        letter-spacing: -0.045em;
+        margin: 12px 0;
+      }
+      .section-head p {
+        color: var(--muted);
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 25px;
+      }
+      .card .num {
+        color: var(--cyan);
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .card h3 {
+        margin: 16px 0 8px;
+      }
+      .card p {
+        color: var(--muted);
+        margin: 0;
+        font-size: 15px;
+      }
+      .sim-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 20px;
+      }
+      .terminal,
+      .calc {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .bar {
+        padding: 15px 20px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #ff6b75;
+      }
+      .dot:nth-child(2) {
+        background: #ffc05c;
+      }
+      .dot:nth-child(3) {
+        background: #51dca3;
+      }
+      .bar span:last-child {
+        margin-left: auto;
+      }
+      .terminal-body,
+      .calc-body {
+        padding: 24px;
+      }
+      .status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .status strong {
+        font-size: 14px;
+      }
+      .badge {
+        font-size: 12px;
+        color: var(--cyan);
+        border: 1px solid var(--line);
+        padding: 4px 9px;
+        border-radius: 100px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 20px 0;
+      }
+      .tabs button {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        padding: 8px 12px;
+        border-radius: 8px;
+      }
+      .tabs button[aria-selected="true"] {
+        color: var(--ink);
+        border-color: var(--cyan);
+        background: rgba(83, 218, 233, 0.09);
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 15px 0 6px;
+      }
+      textarea,
+      input,
+      select.field {
+        width: 100%;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--ink);
+        padding: 11px;
+      }
+      textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+      .row {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .output {
+        min-height: 90px;
+        margin-top: 16px;
+        padding: 15px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        color: var(--muted);
+        white-space: pre-wrap;
+      }
+      .output strong {
+        color: var(--cyan);
+      }
+      .calc-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 12px;
+      }
+      .result {
+        margin-top: 20px;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+      }
+      .result p {
+        display: flex;
+        justify-content: space-between;
+        margin: 8px 0;
+      }
+      .result strong {
+        color: var(--cyan);
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .gallery button {
+        padding: 0;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        text-align: left;
+      }
+      .gallery img {
+        width: 100%;
+        transition: transform 0.25s;
+      }
+      .gallery button:hover img {
+        transform: scale(1.03);
+      }
+      .gallery span {
+        display: block;
+        padding: 14px;
+        font-weight: 700;
+      }
+      .closing {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 45px;
+        align-items: center;
+      }
+      .closing img {
+        border-radius: 16px;
+        border: 1px solid var(--line);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 30px 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      footer .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      dialog {
+        max-width: min(900px, 92vw);
+        padding: 12px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        color: var(--ink);
+      }
+      dialog::backdrop {
+        background: #000d;
+      }
+      dialog img {
+        max-height: 75vh;
+        width: 100%;
+        object-fit: contain;
+      }
+      dialog button {
+        display: block;
+        margin: 0 0 10px auto;
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 12px;
+      }
+      @media (max-width: 800px) {
+        .navlinks {
+          display: none;
+        }
+        .hero {
+          padding: 65px 0;
+        }
+        .hero-grid,
+        .sim-grid,
+        .closing {
+          grid-template-columns: 1fr;
+        }
+        .cards,
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+        .hero-grid {
+          gap: 35px;
+        }
+        section {
+          padding: 65px 0;
+        }
+        .art img {
+          aspect-ratio: 1.4;
+        }
+        .strip .wrap {
+          gap: 12px;
+        }
+        .nav .wrap {
+          gap: 10px;
+        }
+        .logo {
+          font-size: 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *:before,
+        *:after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap">
+        <a
+          class="logo"
+          href="#inicio"
+          aria-label="Chat Overdrive Bridge, início"
+          ><b>◈</b> CHAT / OVERDRIVE</a
+        >
+        <nav class="navlinks" aria-label="Navegação principal">
+          <a href="#como-funciona">Como funciona</a
+          ><a href="#simulador">Simulador</a><a href="#galeria">Galeria</a>
+        </nav>
+        <label for="theme" class="note" style="margin: 0">Tema</label
+        ><select id="theme" class="theme" aria-label="Escolher tema">
+          <option value="noite">Noite</option>
+          <option value="aurora">Aurora</option>
+          <option value="claro">Claro</option>
+        </select>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="inicio">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="eyebrow">◈ Uma ponte para suas ideias</div>
+            <h1>
+              Seus chats.<br />Seu fluxo.<br /><span>Uma ponte local.</span>
+            </h1>
+            <p class="lead">
+              Converse com diferentes assistentes de IA a partir do seu fluxo de
+              trabalho, usando suas próprias contas web.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#simulador"
+                >Experimentar o simulador ↗</a
+              ><a
+                class="btn"
+                href="https://github.com/samucamg/chat-bridge-overdrive"
+                >Ver no GitHub ↗</a
+              >
+            </div>
+            <p class="note">
+              Projeto experimental · Demonstração interativa sem conexão real
+            </p>
+          </div>
+          <button
+            class="art image-button"
+            data-image="assets/brand/hero.webp"
+            data-alt="Composição abstrata em ciano e violeta representando conexões digitais"
+            aria-label="Ampliar arte principal"
+          >
+            <img src="assets/brand/hero.webp" alt="" />
+          </button>
+        </div>
+      </section>
+      <div class="strip">
+        <div class="wrap">
+          <span><strong>01</strong> · Suas contas web</span
+          ><span><strong>02</strong> · Chrome separado</span
+          ><span><strong>03</strong> · Ponte local</span
+          ><span><strong>04</strong> · 9 chats disponíveis</span>
+        </div>
+      </div>
+      <section id="como-funciona">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">Simples por dentro</div>
+            <h2>O caminho entre você e suas conversas.</h2>
+            <p>
+              O Chat Overdrive Bridge conecta seu assistente aos chats web que
+              você já utiliza.
+            </p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <span class="num">01 / NAVEGADOR</span>
+              <h3>Um Chrome separado</h3>
+              <p>
+                A ponte usa uma sessão própria do Chrome. Você entra manualmente
+                nas suas contas nesse navegador.
+              </p>
+            </article>
+            <article class="card">
+              <span class="num">02 / CONEXÃO</span>
+              <h3>Uma ponte local</h3>
+              <p>
+                Seu assistente conversa com as páginas dos serviços pela sessão
+                local do navegador.
+              </p>
+            </article>
+            <article class="card">
+              <span class="num">03 / ESCOLHA</span>
+              <h3>Vários chats</h3>
+              <p>
+                Escolha entre nove serviços suportados. Cada um mantém suas
+                próprias regras, planos e cotas.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="simulador">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">Experimente sem instalar</div>
+            <h2>Veja a ideia em movimento.</h2>
+            <p>
+              Uma demonstração ilustrativa, executada apenas nesta página.
+              Nenhum navegador, conta ou serviço de IA é conectado.
+            </p>
+          </div>
+          <div class="sim-grid">
+            <div class="terminal">
+              <div class="bar">
+                <i class="dot"></i><i class="dot"></i><i class="dot"></i
+                ><span>bridge / demonstração local</span>
+              </div>
+              <div class="terminal-body">
+                <div class="status">
+                  <strong>Sessão CDP simulada</strong
+                  ><span class="badge" id="status">Não iniciada</span>
+                </div>
+                <p class="note">
+                  Na instalação real, o Chrome separado exige seu login manual.
+                </p>
+                <div class="row">
+                  <button class="btn primary" id="start">
+                    Iniciar sessão simulada</button
+                  ><button class="btn" id="reset">Reiniciar</button>
+                </div>
+                <div class="tabs" role="tablist" aria-label="Escolher chat">
+                  <button role="tab" aria-selected="true" data-chat="Gemini">
+                    Gemini</button
+                  ><button role="tab" aria-selected="false" data-chat="ChatGPT">
+                    ChatGPT</button
+                  ><button role="tab" aria-selected="false" data-chat="Claude">
+                    Claude</button
+                  ><button
+                    role="tab"
+                    aria-selected="false"
+                    data-chat="DeepSeek"
+                  >
+                    DeepSeek
+                  </button>
+                </div>
+                <p class="note">4 dos 9 chats, mostrados nesta demonstração.</p>
+                <label for="example">Escolha um exemplo</label
+                ><select class="field" id="example">
+                  <option>
+                    Explique o que é uma ponte local em uma frase.
+                  </option>
+                  <option>Crie um título para uma ideia de aplicativo.</option>
+                  <option>Resuma uma tarefa em três passos.</option></select
+                ><label for="prompt">Seu prompt de demonstração</label
+                ><textarea id="prompt">
+Explique o que é uma ponte local em uma frase.</textarea>
+                <div class="row">
+                  <button class="btn primary" id="send">
+                    Enviar prompt simulado →
+                  </button>
+                </div>
+                <div
+                  class="output"
+                  id="output"
+                  role="status"
+                  aria-live="polite"
+                >
+                  Inicie a sessão simulada para experimentar.
+                </div>
+              </div>
+            </div>
+            <div class="calc">
+              <div class="bar">
+                <i class="dot"></i><i class="dot"></i><i class="dot"></i
+                ><span>comparativo / valores editáveis</span>
+              </div>
+              <div class="calc-body">
+                <div class="eyebrow">Faça as contas</div>
+                <h3>Um cenário para comparar</h3>
+                <p class="note">
+                  Preços e volumes hipotéticos; não representam a tabela de
+                  nenhum provedor. Informe os valores em USD por milhão de
+                  tokens.
+                </p>
+                <div class="calc-grid">
+                  <div>
+                    <label for="tin">Tokens de entrada</label
+                    ><input
+                      type="number"
+                      id="tin"
+                      min="0"
+                      step="1"
+                      value="1000000"
+                    />
+                  </div>
+                  <div>
+                    <label for="tout">Tokens de saída</label
+                    ><input
+                      type="number"
+                      id="tout"
+                      min="0"
+                      step="1"
+                      value="250000"
+                    />
+                  </div>
+                  <div>
+                    <label for="pin">Entrada / milhão (USD)</label
+                    ><input
+                      type="number"
+                      id="pin"
+                      min="0"
+                      step="any"
+                      value="2"
+                    />
+                  </div>
+                  <div>
+                    <label for="pout">Saída / milhão (USD)</label
+                    ><input
+                      type="number"
+                      id="pout"
+                      min="0"
+                      step="any"
+                      value="8"
+                    />
+                  </div>
+                </div>
+                <div class="result" aria-live="polite">
+                  <p>
+                    <span>API hipotética</span
+                    ><strong id="total">US$ 4,00</strong>
+                  </p>
+                  <p>
+                    <span>Cobrança de API pela ponte</span
+                    ><strong>US$ 0,00</strong>
+                  </p>
+                  <p>
+                    <span>Economia estimada neste cenário</span
+                    ><strong id="savings">US$ 4,00</strong>
+                  </p>
+                </div>
+                <p class="note">
+                  Neste cenário, a ponte usa chats web, sem cobrança de API pela
+                  ponte. Os serviços podem ter planos pagos e cotas próprias.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="galeria">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow">Um olhar mais próximo</div>
+            <h2>Conheça o fluxo.</h2>
+            <p>Abra cada ilustração para visualizar os detalhes.</p>
+          </div>
+          <div class="gallery">
+            <button
+              data-image="assets/sims/sessao-cdp.svg"
+              data-alt="Ilustração da sessão CDP local"
+            >
+              <img src="assets/sims/sessao-cdp.svg" alt="" /><span
+                >Sessão local ↗</span
+              ></button
+            ><button
+              data-image="assets/sims/rotas-de-chat.svg"
+              data-alt="Ilustração das rotas de chat"
+            >
+              <img src="assets/sims/rotas-de-chat.svg" alt="" /><span
+                >Rotas de chat ↗</span
+              ></button
+            ><button
+              data-image="assets/sims/comparativo-api.svg"
+              data-alt="Ilustração do comparativo de API"
+            >
+              <img src="assets/sims/comparativo-api.svg" alt="" /><span
+                >Comparativo de custos ↗</span
+              >
+            </button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="wrap closing">
+          <div>
+            <div class="eyebrow">Aberto para explorar</div>
+            <h2>Comece pelo seu próprio ritmo.</h2>
+            <p class="lead">
+              Conheça a documentação, os requisitos e o código do projeto antes
+              de instalar.
+            </p>
+            <a
+              class="btn primary"
+              href="https://github.com/samucamg/chat-bridge-overdrive"
+              >Conhecer no GitHub ↗</a
+            >
+          </div>
+          <button
+            class="image-button"
+            data-image="assets/brand/detail.webp"
+            data-alt="Arte abstrata de uma interface conectada em tons de ciano e violeta"
+            aria-label="Ampliar arte de detalhe"
+          >
+            <img src="assets/brand/detail.webp" alt="" />
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>◈ Chat Overdrive Bridge · Projeto experimental</span
+        ><span>Feito para suas contas e seu fluxo de trabalho.</span>
+      </div>
+    </footer>
+    <dialog id="lightbox" aria-label="Imagem ampliada">
+      <button id="close" aria-label="Fechar imagem">× Fechar</button
+      ><img id="large" alt="" />
+    </dialog>
+    <script>
+      (() => {
+        "use strict";
+        const $ = (s) => document.querySelector(s);
+        const theme = $("#theme");
+        try {
+          const saved = localStorage.getItem("bridge-theme");
+          if (["noite", "aurora", "claro"].includes(saved)) theme.value = saved;
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme.value;
+        theme.addEventListener("change", () => {
+          document.documentElement.dataset.theme = theme.value;
+          try {
+            localStorage.setItem("bridge-theme", theme.value);
+          } catch (e) {}
+        });
+        let active = "Gemini",
+          started = false;
+        const status = $("#status"),
+          out = $("#output"),
+          prompt = $("#prompt"),
+          example = $("#example");
+        const tabs = [...document.querySelectorAll("[role=tab]")];
+        tabs.forEach((t) =>
+          t.addEventListener("click", () => {
+            active = t.dataset.chat;
+            tabs.forEach((x) =>
+              x.setAttribute("aria-selected", String(x === t)),
+            );
+            updateTabStops();
+            out.textContent = started
+              ? `${active} selecionado. Envie um prompt para ver uma resposta ilustrativa.`
+              : "Inicie a sessão simulada para experimentar.";
+          }),
+        );
+        function updateTabStops() {
+          tabs.forEach(
+            (t) => (t.tabIndex = t.dataset.chat === active ? 0 : -1),
+          );
+        }
+        updateTabStops();
+        tabs.forEach((tab, index) =>
+          tab.addEventListener("keydown", (event) => {
+            let next;
+            if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+            else if (event.key === "ArrowLeft")
+              next = (index - 1 + tabs.length) % tabs.length;
+            else if (event.key === "Home") next = 0;
+            else if (event.key === "End") next = tabs.length - 1;
+            else return;
+            event.preventDefault();
+            tabs[next].click();
+            tabs[next].focus();
+          }),
+        );
+        $("#start").addEventListener("click", () => {
+          started = true;
+          status.textContent = "Sessão simulada ativa";
+          out.textContent = `Sessão simulada pronta. ${active} está selecionado.`;
+        });
+        example.addEventListener("change", () => {
+          prompt.value = example.value;
+        });
+        $("#send").addEventListener("click", () => {
+          if (!started) {
+            out.textContent = "Inicie a sessão simulada primeiro.";
+            return;
+          }
+          if (!prompt.value.trim()) {
+            out.textContent = "Digite um prompt para continuar.";
+            return;
+          }
+          const answers = {
+            Gemini: [
+              "Uma ponte local conecta seu assistente aos chats web pelo navegador no seu computador.",
+              "Ideia de título: Órbita — suas ideias em movimento.",
+              "1. Defina o objetivo. 2. Organize os recursos. 3. Execute e revise.",
+            ],
+            ChatGPT: [
+              "Pense na ponte como um caminho local entre seu assistente e os chats no navegador.",
+              "Ideia de título: Fluxo — um espaço para criar.",
+              "1. Escolha uma meta. 2. Divida em etapas. 3. Confira o resultado.",
+            ],
+            Claude: [
+              "A ponte organiza a comunicação com suas contas web por uma sessão de navegador separada.",
+              "Ideia de título: Entrelinhas — um lugar para suas ideias.",
+              "1. Esclareça a tarefa. 2. Planeje o trabalho. 3. Avalie o que foi feito.",
+            ],
+            DeepSeek: [
+              "Assistente → ponte local → navegador → chat web: uma rota para sua conversa.",
+              "Ideia de título: Prisma — ideias em novas perspectivas.",
+              "1. Analise a demanda. 2. Priorize as ações. 3. Verifique a entrega.",
+            ],
+          };
+          const text = prompt.value.trim();
+          const selected = [...example.options].findIndex(
+            (option) => option.value.trim() === text,
+          );
+          const response =
+            selected >= 0
+              ? answers[active][selected]
+              : "Prompt personalizado registrado apenas nesta demonstração; não há resposta gerada por IA.";
+          out.textContent = `${active} · resposta ilustrativa\n\n${response}\n\nPrompt: ${text}\n\nNenhum prompt foi enviado a um serviço.`;
+        });
+        $("#reset").addEventListener("click", () => {
+          started = false;
+          active = "Gemini";
+          status.textContent = "Não iniciada";
+          example.selectedIndex = 0;
+          prompt.value = example.value;
+          tabs.forEach((t) =>
+            t.setAttribute("aria-selected", String(t.dataset.chat === active)),
+          );
+          updateTabStops();
+          out.textContent = "Inicie a sessão simulada para experimentar.";
+        });
+        function calculate() {
+          const n = (id) => Math.max(0, Number($("#" + id).value) || 0);
+          const total = (n("tin") * n("pin") + n("tout") * n("pout")) / 1000000;
+          const formatted =
+            total > 0 && total < 0.00000001
+              ? "< US$ 0,00000001"
+              : "US$ " +
+                total.toLocaleString("pt-BR", {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 8,
+                });
+          $("#total").textContent = formatted;
+          $("#savings").textContent = formatted;
+        }
+        ["tin", "tout", "pin", "pout"].forEach((id) =>
+          $("#" + id).addEventListener("input", calculate),
+        );
+        calculate();
+        const dialog = $("#lightbox"),
+          large = $("#large");
+        let opener;
+        document.querySelectorAll("[data-image]").forEach((b) =>
+          b.addEventListener("click", () => {
+            opener = b;
+            large.src = b.dataset.image;
+            large.alt = b.dataset.alt;
+            dialog.showModal();
+            $("#close").focus();
+          }),
+        );
+        $("#close").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", (e) => {
+          if (e.target === dialog) dialog.close();
+        });
+        dialog.addEventListener("close", () => {
+          if (opener) opener.focus();
+        });
+      })();
+    </script>
+  </body>
+</html>

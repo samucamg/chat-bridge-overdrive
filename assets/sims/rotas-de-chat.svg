@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-label="Suas conversas, uma ponte">
+  <style>@keyframes glow{50%{opacity:.35}} .pulse{animation:glow 3s ease-in-out infinite} @media (prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
+  <rect width="600" height="340" rx="20" fill="#060912"/>
+  <rect x="1" y="1" width="598" height="338" rx="19" fill="none" stroke="#394459"/>
+  <circle cx="25" cy="25" r="5" fill="#ff6b75"/>
+  <circle cx="43" cy="25" r="5" fill="#ffc05c"/>
+  <circle cx="61" cy="25" r="5" fill="#51dca3"/>
+  <path d="M0 49H600" stroke="#283246"/>
+  <circle class="pulse" cx="526" cy="128" r="38" fill="#8b5cf6" opacity=".18"/>
+  <circle cx="526" cy="128" r="19" fill="none" stroke="#55e5f1"/>
+  <text x="54" y="100" fill="#f5f8ff" font-family="Arial,sans-serif" font-size="26" font-weight="bold">Suas conversas, uma ponte</text>
+  <text x="54" y="127" fill="#9caec4" font-family="Arial,sans-serif" font-size="14">Quatro dos nove chats disponíveis</text>
+  <g font-family="Arial,sans-serif">
+    <text x="54" y="170" fill="#cbd5e1" font-size="17">Gemini       ChatGPT</text>
+    <text x="54" y="225" fill="#cbd5e1" font-size="17">Claude        DeepSeek</text>
+    <text x="54" y="280" fill="#cbd5e1" font-size="17">Uma interface para conversar</text>
+  </g>
+</svg>
