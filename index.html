@@ -838,8 +838,7 @@ Explique o que é uma ponte local em uma frase.</textarea>
       </div>
     </footer>
     <dialog id="lightbox" aria-label="Imagem ampliada">
-      <button id="close" aria-label="Fechar imagem">× Fechar</button
-      ><img id="large" alt="" />
+      <button id="close" aria-label="Fechar imagem">× Fechar</button>
     </dialog>
     <script>
       (() => {
@@ -975,14 +974,15 @@ Explique o que é uma ponte local em uma frase.</textarea>
           $("#" + id).addEventListener("input", calculate),
         );
         calculate();
-        const dialog = $("#lightbox"),
-          large = $("#large");
+        const dialog = $("#lightbox");
+        const large = document.createElement("img");
         let opener;
         document.querySelectorAll("[data-image]").forEach((b) =>
           b.addEventListener("click", () => {
             opener = b;
             large.src = b.dataset.image;
             large.alt = b.dataset.alt;
+            dialog.append(large);
             dialog.showModal();
             $("#close").focus();
           }),
@@ -992,6 +992,7 @@ Explique o que é uma ponte local em uma frase.</textarea>
           if (e.target === dialog) dialog.close();
         });
         dialog.addEventListener("close", () => {
+          large.remove();
           if (opener) opener.focus();
         });
       })();
