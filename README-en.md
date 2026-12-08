@@ -203,7 +203,7 @@ To only see what it would do, without changing anything:
 
 ### Step 4 — Open the test Chrome
 
-Open the **Chrome Debug - Overdrive Bridge** shortcut (or `_ferramentas\start-chrome-debug.bat`). In that window:
+Open the **Chrome Debug - Overdrive Bridge** shortcut (or `_ferramentas\start-chrome-debug.bat`). The first tab opens `http://127.0.0.1:9222/json/version` and should show JSON text with the Chrome version: that is expected and confirms debug mode is on. If you see **HTTP ERROR 404** or "page not found", see `CDP_UNAVAILABLE` in **Error codes**, at the end of this page. In that window:
 
 1. Open the chats you want to use.
 2. Sign in to your accounts (only the first time).
@@ -489,7 +489,7 @@ flowchart TD
 
 | Code | First action |
 | :--- | :--- |
-| `CDP_UNAVAILABLE` | Open the dedicated Chrome and check `http://127.0.0.1:9222/json/version`. |
+| `CDP_UNAVAILABLE` | Open the dedicated Chrome and check `http://127.0.0.1:9222/json/version`. If you get **HTTP ERROR 404**, another program is using port 9222 or the test Chrome was already open without debug mode: close every test Chrome window, run `netstat -ano \| findstr :9222` in PowerShell, close the process it shows (check it with `tasklist /fi "PID eq <PID>"`) and open the shortcut again. |
 | `AUTH_REQUIRED` | Resolve login, CAPTCHA or verification manually in Chrome. |
 | `BLOCKED_BY_POLICY` | Remove sensitive content or prohibited files; do not disable safeguards to force submission. |
 | `TAB_BUSY` | Wait for the current generation to finish; inspect sessions before cancelling bridge work. |

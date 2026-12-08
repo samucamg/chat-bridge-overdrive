@@ -68,7 +68,7 @@ In that Chrome window, open each chat and sign in once for the providers you wan
 
 The session stays in the isolated profile.
 
-Check that CDP is up: open `http://127.0.0.1:9222/json/version` in a browser. You should see JSON.
+Check that CDP is up: open `http://127.0.0.1:9222/json/version` in a browser. You should see JSON (the shortcut already opens this page in the first tab). If you see **HTTP ERROR 404**, see the `HTTP ERROR 404` row in section 6.
 
 ## 4. Register the server in your MCP client
 
@@ -156,6 +156,7 @@ Useful optional fields: `session` (keep a conversation), `new_chat`, `timeout_s`
 | Symptom | Cause and fix |
 |---|---|
 | `CDP_UNAVAILABLE` | Chrome is not running in debug mode. Start it (section 3) and check `http://127.0.0.1:9222/json/version`. |
+| `HTTP ERROR 404` on `/json/version` | Another program is using port 9222 (another debugging tool, an IDE's browser, Edge in debug mode) or the test Chrome was already open without debug mode. Close every test Chrome window, run `netstat -ano \| findstr :9222` in PowerShell, identify the process with `tasklist /fi "PID eq <PID>"`, close it if it is not the test Chrome and open the shortcut again. |
 | `AUTH_REQUIRED` | Login expired, CAPTCHA or Cloudflare challenge. Solve it by hand in the debug Chrome, then retry. The bridge does not retry by itself. |
 | `BLOCKED_BY_POLICY` | The sanitizer found a secret, PII or a blocked file path. Remove it. This is intentional. |
 | `TAB_BUSY` | The tab is busy: another session holds it, or the chat is generating an answer (maybe you, by hand). Wait for it to finish, or call `cancel_chat` for a bridge session. |

@@ -68,7 +68,7 @@ Nessa janela do Chrome, abra cada chat e faça login uma vez nos provedores dese
 
 A sessão fica guardada no perfil isolado.
 
-Confirme que o CDP está no ar: abra `http://127.0.0.1:9222/json/version` no navegador. Deve aparecer um JSON.
+Confirme que o CDP está no ar: abra `http://127.0.0.1:9222/json/version` no navegador. Deve aparecer um JSON (o atalho já abre essa página na primeira aba). Se aparecer **HTTP ERROR 404**, veja a linha `HTTP ERROR 404` na seção 6.
 
 ## 4. Registrar o servidor no cliente MCP
 
@@ -156,6 +156,7 @@ Campos opcionais úteis: `session` (manter uma conversa), `new_chat`, `timeout_s
 | Sintoma | Causa e solução |
 |---|---|
 | `CDP_UNAVAILABLE` | O Chrome não está em modo debug. Inicie-o (seção 3) e confira `http://127.0.0.1:9222/json/version`. |
+| `HTTP ERROR 404` em `/json/version` | Outro programa está usando a porta 9222 (outra ferramenta de depuração, navegador de IDE, Edge em modo debug) ou o Chrome de teste já estava aberto sem debug. Feche todas as janelas do Chrome de teste, rode `netstat -ano \| findstr :9222` no PowerShell, identifique o processo com `tasklist /fi "PID eq <PID>"`, feche-o se não for o Chrome de teste e abra o atalho de novo. |
 | `AUTH_REQUIRED` | Login expirado, CAPTCHA ou desafio Cloudflare. Resolva à mão no Chrome de debug e tente de novo. O bridge não tenta de novo sozinho. |
 | `BLOCKED_BY_POLICY` | O sanitizador achou segredo, PII ou caminho de arquivo proibido. Remova. É intencional. |
 | `TAB_BUSY` | A aba está ocupada: outra sessão a usa, ou o chat está gerando uma resposta (talvez você, à mão). Aguarde terminar, ou chame `cancel_chat` para uma sessão do bridge. |
