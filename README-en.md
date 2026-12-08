@@ -203,7 +203,7 @@ To only see what it would do, without changing anything:
 
 ### Step 4 — Open the test Chrome
 
-Open the **Chrome Debug - Overdrive Bridge** shortcut (or `_ferramentas\start-chrome-debug.bat`). The first tab opens `http://127.0.0.1:9222/json/version` and should show JSON text with the Chrome version: that is expected and confirms debug mode is on. If you see **HTTP ERROR 404** or "page not found", see `CDP_UNAVAILABLE` in **Error codes**, at the end of this page. In that window:
+Open the **Chrome Debug - Overdrive Bridge** shortcut (or `_ferramentas\start-chrome-debug.bat`). If port `9222` is already occupied on your machine (for instance by your regular Chrome with `chrome://inspect/#remote-debugging` enabled or another tool), the shortcut automatically switches to a free local port (`127.0.0.1:9224` and above) and the bridge discovers it on its own. The first tab opens `/json/version` on that port (e.g. `http://127.0.0.1:9222/json/version` or `:9224/json/version`) and should show JSON text with the Chrome version: that is expected and confirms debug mode is on. If you manually open `9222` and see **HTTP ERROR 404** or "page not found", see `CDP_UNAVAILABLE` in **Error codes**, at the end of this page. In that window:
 
 1. Open the chats you want to use.
 2. Sign in to your accounts (only the first time).
@@ -489,7 +489,7 @@ flowchart TD
 
 | Code | First action |
 | :--- | :--- |
-| `CDP_UNAVAILABLE` | Open the dedicated Chrome and check `http://127.0.0.1:9222/json/version`. If you get **HTTP ERROR 404**, another program is using port 9222 or the test Chrome was already open without debug mode: close every test Chrome window, run `netstat -ano \| findstr :9222` in PowerShell, close the process it shows (check it with `tasklist /fi "PID eq <PID>"`) and open the shortcut again. |
+| `CDP_UNAVAILABLE` | Open the **Chrome Debug - Overdrive Bridge** shortcut and check `/json/version` on the port shown in the console window (default `9222`, or `9224`/`9225`/`9226` when `9222` is busy). If manually opening `http://127.0.0.1:9222/json/version` returns **HTTP ERROR 404**, another program is using port `9222`, your regular Chrome has `chrome://inspect/#remote-debugging` enabled (whose approval-only mode returns 404 on `/json/version` even though the PID belongs to `chrome.exe`), or the test Chrome was already open without debug mode: update/run the shortcut again or turn off remote debugging in your everyday Chrome, close every test Chrome window and reopen the shortcut (manual check: `netstat -ano \| findstr :9222` + `tasklist /fi "PID eq <PID>"`). |
 | `AUTH_REQUIRED` | Resolve login, CAPTCHA or verification manually in Chrome. |
 | `BLOCKED_BY_POLICY` | Remove sensitive content or prohibited files; do not disable safeguards to force submission. |
 | `TAB_BUSY` | Wait for the current generation to finish; inspect sessions before cancelling bridge work. |

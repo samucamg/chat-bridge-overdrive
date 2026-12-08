@@ -38,7 +38,7 @@ After it finishes, continue at section 3 (sign in to the chats in the debug Chro
 
 Use a dedicated profile, never your everyday one. CDP must listen on `127.0.0.1` only.
 
-**Windows:** double-click `_ferramentas\start-chrome-debug.bat`. It opens Chrome on `127.0.0.1:9222` with the profile `%LOCALAPPDATA%\Google\Chrome-Overdrive-Bridge-Profile`.
+**Windows:** double-click `_ferramentas\start-chrome-debug.bat` (or the Desktop shortcut). It opens Chrome on `127.0.0.1:9222` with the profile `%LOCALAPPDATA%\Google\Chrome-Overdrive-Bridge-Profile`. If port `9222` is already busy, the launcher automatically picks a free port (`9224`, `9225`, or `9226`) and saves `cdp-endpoint.json` in that profile so the bridge connects automatically (you can also pin a port with `CHAT_BRIDGE_CDP_PORT` or `CHAT_BRIDGE_CDP_URL` using `127.0.0.1`).
 
 **macOS and Linux (documented, not yet tested by the author):**
 
@@ -68,7 +68,7 @@ In that Chrome window, open each chat and sign in once for the providers you wan
 
 The session stays in the isolated profile.
 
-Check that CDP is up: open `http://127.0.0.1:9222/json/version` in a browser. You should see JSON (the shortcut already opens this page in the first tab). If you see **HTTP ERROR 404**, see the `HTTP ERROR 404` row in section 6.
+Check that CDP is up: open `http://127.0.0.1:9222/json/version` (or the fallback port printed by the launcher, such as `9224`) in a browser. You should see JSON (the shortcut already opens this page in the first tab). If you see **HTTP ERROR 404**, see the `HTTP ERROR 404` row in section 6.
 
 ## 4. Register the server in your MCP client
 
@@ -156,7 +156,7 @@ Useful optional fields: `session` (keep a conversation), `new_chat`, `timeout_s`
 | Symptom | Cause and fix |
 |---|---|
 | `CDP_UNAVAILABLE` | Chrome is not running in debug mode. Start it (section 3) and check `http://127.0.0.1:9222/json/version`. |
-| `HTTP ERROR 404` on `/json/version` | Another program is using port 9222 (another debugging tool, an IDE's browser, Edge in debug mode) or the test Chrome was already open without debug mode. Close every test Chrome window, run `netstat -ano \| findstr :9222` in PowerShell, identify the process with `tasklist /fi "PID eq <PID>"`, close it if it is not the test Chrome and open the shortcut again. |
+| `HTTP ERROR 404` on `/json/version` | Another program is using port `9222` (another debugging tool, an IDE's browser, Edge in debug mode), your regular Chrome has `chrome://inspect/#remote-debugging` enabled (Chrome's approval-only mode responds with 404 on `/json/version` even though `tasklist` shows `chrome.exe`), or the test Chrome was already open without debug mode. Use the updated `_ferramentas\start-chrome-debug.bat` so it automatically falls back to a free port (`9224+`), or close the test Chrome windows and free port `9222` (`netstat -ano \| findstr :9222` + `tasklist /fi "PID eq <PID>"`). |
 | `AUTH_REQUIRED` | Login expired, CAPTCHA or Cloudflare challenge. Solve it by hand in the debug Chrome, then retry. The bridge does not retry by itself. |
 | `BLOCKED_BY_POLICY` | The sanitizer found a secret, PII or a blocked file path. Remove it. This is intentional. |
 | `TAB_BUSY` | The tab is busy: another session holds it, or the chat is generating an answer (maybe you, by hand). Wait for it to finish, or call `cancel_chat` for a bridge session. |

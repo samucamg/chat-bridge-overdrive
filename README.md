@@ -203,7 +203,7 @@ Para só ver o que ele faria, sem mudar nada:
 
 ### Passo 4 — Abra o Chrome de teste
 
-Abra o atalho **Chrome Debug - Overdrive Bridge** (ou `_ferramentas\start-chrome-debug.bat`). A primeira aba abre `http://127.0.0.1:9222/json/version` e deve mostrar um texto em JSON com a versão do Chrome: isso é o esperado e confirma que o modo debug está ativo. Se aparecer **HTTP ERROR 404** ou "página não encontrada", veja `CDP_UNAVAILABLE` em **Códigos de erro**, no fim desta página. Nessa janela:
+Abra o atalho **Chrome Debug - Overdrive Bridge** (ou `_ferramentas\start-chrome-debug.bat`). Se a porta `9222` já estiver ocupada no seu computador (por exemplo pelo seu Chrome normal com `chrome://inspect/#remote-debugging` ligado ou por outro programa), o atalho muda automaticamente para uma porta livre (`127.0.0.1:9224` e seguintes) e o bridge encontra a nova porta sozinho. A primeira aba abre `/json/version` nessa porta (ex.: `http://127.0.0.1:9222/json/version` ou `:9224/json/version`) e deve mostrar um texto em JSON com a versão do Chrome: isso é o esperado e confirma que o modo debug está ativo. Se você abrir manualmente `9222` e aparecer **HTTP ERROR 404** ou "página não encontrada", veja `CDP_UNAVAILABLE` em **Códigos de erro**, no fim desta página. Nessa janela:
 
 1. Abra os chats que você quer usar.
 2. Entre nas suas contas (só na primeira vez).
@@ -489,7 +489,7 @@ flowchart TD
 
 | Código | Primeira ação |
 | :--- | :--- |
-| `CDP_UNAVAILABLE` | Abra o Chrome dedicado e confira `http://127.0.0.1:9222/json/version`. Se der **HTTP ERROR 404**, outro programa está usando a porta 9222 ou o Chrome de teste já estava aberto sem debug: feche todas as janelas do Chrome de teste, rode `netstat -ano \| findstr :9222` no PowerShell, feche o processo que aparecer (confira com `tasklist /fi "PID eq <PID>"`) e abra o atalho de novo. |
+| `CDP_UNAVAILABLE` | Abra o atalho **Chrome Debug - Overdrive Bridge** e confira `/json/version` na porta mostrada na janela (por padrão `9222`, ou `9224`/`9225`/`9226` quando `9222` está ocupada). Se ao abrir manualmente `http://127.0.0.1:9222/json/version` der **HTTP ERROR 404**, outro programa está usando a porta `9222`, o Chrome normal está com `chrome://inspect/#remote-debugging` ligado (que responde 404 em `/json/version` mesmo sendo `chrome.exe`) ou o Chrome de teste estava aberto sem debug: baixe a versão atual do atalho ou desative o *remote debugging* no Chrome pessoal, feche todas as janelas do Chrome de teste e abra o atalho de novo (para diagnosticar à mão: `netstat -ano \| findstr :9222` + `tasklist /fi "PID eq <PID>"`). |
 | `AUTH_REQUIRED` | Resolva login, CAPTCHA ou verificação manualmente no Chrome. |
 | `BLOCKED_BY_POLICY` | Remova conteúdo sensível ou arquivos proibidos; não desative proteções para forçar o envio. |
 | `TAB_BUSY` | Aguarde a geração atual; consulte as sessões antes de cancelar uma operação do bridge. |
